@@ -1,0 +1,66 @@
+{
+  "input_image": "test3.jpeg",
+  "model": "model_CDW-Seg.pth",
+  "image_size": [
+    577,
+    1563
+  ],
+  "num_classes": 11,
+  "detected_classes": [
+    {
+      "class_id": 4,
+      "class_name": "timber",
+      "pixel_count": 540833,
+      "percentage": 51.58,
+      "color_rgb": [
+        0,
+        0,
+        128
+      ]
+    },
+    {
+      "class_id": 9,
+      "class_name": "cardboard",
+      "pixel_count": 438478,
+      "percentage": 41.82,
+      "color_rgb": [
+        192,
+        0,
+        0
+      ]
+    },
+    {
+      "class_id": 0,
+      "class_name": "background",
+      "pixel_count": 65322,
+      "percentage": 6.23,
+      "color_rgb": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "class_id": 7,
+      "class_name": "steel",
+      "pixel_count": 3903,
+      "percentage": 0.37,
+      "color_rgb": [
+        128,
+        128,
+        128
+      ]
+    },
+    {
+      "class_id": 5,
+      "class_name": "hard plastic",
+      "pixel_count": 40,
+      "percentage": 0.0,
+      "color_rgb": [
+        128,
+        0,
+        128
+      ]
+    }
+  ]
+}

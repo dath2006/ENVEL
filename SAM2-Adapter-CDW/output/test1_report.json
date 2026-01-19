@@ -1,0 +1,88 @@
+{
+  "input_image": "test1.jpeg",
+  "model": "model_CDW-Seg.pth",
+  "image_size": [
+    1200,
+    1600
+  ],
+  "num_classes": 11,
+  "detected_classes": [
+    {
+      "class_id": 2,
+      "class_name": "concrete",
+      "pixel_count": 956708,
+      "percentage": 91.24,
+      "color_rgb": [
+        0,
+        128,
+        0
+      ]
+    },
+    {
+      "class_id": 4,
+      "class_name": "timber",
+      "pixel_count": 61561,
+      "percentage": 5.87,
+      "color_rgb": [
+        0,
+        0,
+        128
+      ]
+    },
+    {
+      "class_id": 0,
+      "class_name": "background",
+      "pixel_count": 14035,
+      "percentage": 1.34,
+      "color_rgb": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "class_id": 9,
+      "class_name": "cardboard",
+      "pixel_count": 12616,
+      "percentage": 1.2,
+      "color_rgb": [
+        192,
+        0,
+        0
+      ]
+    },
+    {
+      "class_id": 6,
+      "class_name": "soft plastic",
+      "pixel_count": 2746,
+      "percentage": 0.26,
+      "color_rgb": [
+        0,
+        128,
+        128
+      ]
+    },
+    {
+      "class_id": 5,
+      "class_name": "hard plastic",
+      "pixel_count": 880,
+      "percentage": 0.08,
+      "color_rgb": [
+        128,
+        0,
+        128
+      ]
+    },
+    {
+      "class_id": 1,
+      "class_name": "bin",
+      "pixel_count": 30,
+      "percentage": 0.0,
+      "color_rgb": [
+        128,
+        0,
+        0
+      ]
+    }
+  ]
+}

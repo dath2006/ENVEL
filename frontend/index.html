@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Waste AI Dashboard</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="app-bg text-light overflow-hidden">
+
+    <div class="d-flex h-100">
+        <!-- Sidebar -->
+        <aside class="sidebar-bg border-end border-secondary border-opacity-25 d-flex flex-column p-3" style="width: 280px; z-index: 1000;">
+            <div class="d-flex align-items-center mb-4 px-2">
+                <div class="icon-square bg-gradient-primary text-white rounded-3 me-3">
+                    <i class="fas fa-recycle fa-lg"></i>
+                </div>
+                <div>
+                    <h5 class="mb-0 fw-bold tracking-tight">ENVEL<span class="text-primary">.AI</span></h5>
+                    <small class="text-muted" style="font-size: 0.75rem;">Waste Intelligence</small>
+                </div>
+            </div>
+
+            <hr class="border-secondary border-opacity-25 my-2">
+
+            <!-- Upload Section -->
+            <div class="mb-4 mt-3">
+                <label class="form-label text-uppercase text-muted fw-bold small mb-2" style="font-size: 0.7rem; letter-spacing: 0.1em;">Input</label>
+                <div class="upload-area p-4 rounded-3 text-center cursor-pointer border border-dashed border-secondary mb-3" id="dropZone">
+                    <input type="file" id="fileInput" class="d-none" accept=".jpg,.jpeg,.png">
+                    <div style="pointer-events: none;">
+                        <i class="fas fa-cloud-upload-alt fa-2x text-muted mb-2"></i>
+                        <p class="small text-muted mb-0">Drag or Click</p>
+                    </div>
+                </div>
+                <button class="btn btn-primary w-100 gradient-btn shadow-lg" id="analyzeBtn" disabled>
+                    <i class="fas fa-microchip me-2"></i>Analyze Waste
+                </button>
+            </div>
+
+            <!-- Stats/Legend -->
+            <div class="flex-grow-1 overflow-auto custom-scrollbar">
+                <label class="form-label text-uppercase text-muted fw-bold small mb-2" style="font-size: 0.7rem; letter-spacing: 0.1em;">Live Summary</label>
+                
+                <div class="card card-glass mb-3 border-0">
+                    <div class="card-body p-3">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="small text-muted">Total Items</span>
+                            <span class="fw-bold" id="totalItems">0</span>
+                        </div>
+                        <div class="progress" style="height: 6px;">
+                            <div class="progress-bar bg-success" role="progressbar" style="width: 0%" id="reuseBar"></div>
+                            <div class="progress-bar bg-warning" role="progressbar" style="width: 0%" id="recycleBar"></div>
+                            <div class="progress-bar bg-danger" role="progressbar" style="width: 0%" id="disposalBar"></div>
+                        </div>
+                        <div class="d-flex justify-content-between mt-2 small" style="font-size: 0.7rem;">
+                            <span class="text-success"><i class="fas fa-circle me-1"></i>Reuse</span>
+                            <span class="text-warning"><i class="fas fa-circle me-1"></i>Recycle</span>
+                            <span class="text-danger"><i class="fas fa-circle me-1"></i>Dispose</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grade Distribution Chart -->
+                <div class="card card-glass border-0 mb-3" style="min-height: 200px;">
+                    <div class="card-body p-2 d-flex flex-column align-items-center justify-content-center">
+                        <canvas id="gradeChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Bulk Analysis Card (Hidden by default) -->
+                <div class="card card-glass border-0 mb-3 d-none" id="bulkAnalysisCard">
+                    <div class="card-header bg-transparent border-bottom border-secondary border-opacity-25 py-2">
+                        <h6 class="mb-0 small fw-bold text-uppercase text-info"><i class="fas fa-layer-group me-2"></i>Bulk Analysis</h6>
+                    </div>
+                    <div class="card-body p-3">
+                        <div class="d-flex justify-content-between mb-1">
+                            <span class="small text-muted">Dominant</span>
+                            <span class="small fw-bold text-capitalize" id="bulkDominant">-</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-1">
+                            <span class="small text-muted">Purity</span>
+                            <span class="small fw-bold" id="bulkPurity">-</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-1">
+                            <span class="small text-muted">D50 (Size)</span>
+                            <span class="small fw-bold" id="bulkD50">-</span>
+                        </div>
+                         <div class="mt-2 text-center">
+                            <span class="badge bg-secondary w-100" id="bulkGradeBadge">Grade</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="mt-auto pt-3 border-top border-secondary border-opacity-25">
+                <div class="d-flex align-items-center">
+                    <div class="avatar bg-secondary rounded-circle me-2 d-flex align-items-center justify-content-center" style="width: 32px; height: 32px;">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <div class="small lh-sm">
+                        <div class="fw-bold">Operator</div>
+                        <div class="text-muted" style="font-size: 0.7rem;">Online</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-grow-1 d-flex flex-column position-relative bg-dark-radial">
+            <!-- Toolbar -->
+            <div class="d-flex justify-content-between align-items-center p-3 border-bottom border-secondary border-opacity-25 glass-header">
+                <div>
+                    <h6 class="mb-0 fw-bold" id="fileName">No Image Loaded</h6>
+                    <small class="text-muted" id="processTime">Ready</small>
+                </div>
+                
+                <!-- Post-Processing Toggle -->
+                <div class="d-flex align-items-center gap-3">
+                    <div class="form-check form-switch mb-0">
+                        <input class="form-check-input" type="checkbox" role="switch" id="skipPostProcessing">
+                        <label class="form-check-label small text-muted" for="skipPostProcessing">Skip Post-Processing</label>
+                    </div>
+                    
+                    <div class="btn-group">
+                        <button class="btn btn-sm btn-outline-secondary card-glass" id="zoomIn"><i class="fas fa-search-plus"></i></button>
+                        <button class="btn btn-sm btn-outline-secondary card-glass" id="zoomOut"><i class="fas fa-search-minus"></i></button>
+                        <button class="btn btn-sm btn-outline-secondary card-glass" id="resetView"><i class="fas fa-compress"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Canvas Area with Side-by-Side Layout -->
+            <div class="flex-grow-1 d-flex position-relative overflow-hidden p-3" id="canvasContainer">
+                <!-- Main Image Section -->
+                <div class="flex-grow-1 d-flex align-items-center justify-content-center position-relative" id="mainImageWrapper">
+                    <div class="spinner-border text-primary position-absolute d-none" id="loadingSpinner" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <img id="mainImage" src="" class="img-fluid rounded shadow-lg d-none" style="max-height: 100%; max-width: 100%; object-fit: contain; transition: transform 0.2s; cursor: crosshair;">
+                    
+                    <!-- Empty State -->
+                    <div id="emptyState" class="text-center text-muted opacity-50">
+                        <i class="fas fa-image fa-4x mb-3"></i>
+                        <p>Upload an image to start analysis</p>
+                    </div>
+                </div>
+                
+                <!-- Selected Mask Preview Panel -->
+                <div id="selectedMaskPanel" class="d-none ms-3 d-flex flex-column" style="width: 250px; flex-shrink: 0;">
+                    <div class="card card-glass h-100 d-flex flex-column">
+                        <div class="card-header bg-transparent border-bottom border-secondary border-opacity-25 py-2">
+                            <h6 class="mb-0 small fw-bold text-uppercase"><i class="fas fa-crop-alt me-2 text-primary"></i>Selected Object</h6>
+                        </div>
+                        <div class="card-body p-2 d-flex flex-column overflow-auto flex-grow-1">
+                            <img id="selectedCropImage" src="" class="img-fluid rounded mb-2" style="max-height: 200px; object-fit: contain; background: #000;">
+                            <div id="selectedCropInfo" class="small text-center text-muted">
+                                Click an object to preview
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mask Explorer (Bottom Strip) -->
+            <div class="mask-explorer border-top border-secondary border-opacity-25 p-2 glass-footer" style="height: 150px; flex-shrink: 0;">
+                <h6 class="text-muted small fw-bold text-uppercase mb-2">Mask Explorer</h6>
+                <div class="d-flex gap-3 overflow-x-auto custom-scrollbar pb-2" id="maskGallery">
+                    <!-- Cards will be injected here -->
+                    <div class="text-muted small fst-italic mt-4 w-100 text-center">Detected objects will appear here...</div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Right Panel (Details) -->
+        <aside class="details-panel border-start border-secondary border-opacity-25 p-0 bg-glass-dark" style="width: 350px; transition: transform 0.3s ease;">
+            <div class="p-3 border-bottom border-secondary border-opacity-25">
+                <h6 class="mb-0 fw-bold"><i class="fas fa-info-circle me-2 text-primary"></i>Inspection Details</h6>
+            </div>
+            
+            <div class="p-3 overflow-auto h-100 custom-scrollbar" id="detailsContent">
+                <!-- Content injected via JS -->
+                 <div class="text-center text-muted mt-5">
+                    <i class="fas fa-mouse-pointer fa-2x mb-3"></i>
+                    <p class="small">Hover over an object or select from the Mask Explorer to see details.</p>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Bootstrap & Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="app.js?v=2" type="text/javascript"></script>
+</body>
+</html>

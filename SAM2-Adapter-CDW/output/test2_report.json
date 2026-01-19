@@ -1,0 +1,77 @@
+{
+  "input_image": "test2.jpeg",
+  "model": "model_CDW-Seg.pth",
+  "image_size": [
+    1486,
+    1600
+  ],
+  "num_classes": 11,
+  "detected_classes": [
+    {
+      "class_id": 2,
+      "class_name": "concrete",
+      "pixel_count": 916695,
+      "percentage": 87.42,
+      "color_rgb": [
+        0,
+        128,
+        0
+      ]
+    },
+    {
+      "class_id": 1,
+      "class_name": "bin",
+      "pixel_count": 126684,
+      "percentage": 12.08,
+      "color_rgb": [
+        128,
+        0,
+        0
+      ]
+    },
+    {
+      "class_id": 0,
+      "class_name": "background",
+      "pixel_count": 3818,
+      "percentage": 0.36,
+      "color_rgb": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "class_id": 4,
+      "class_name": "timber",
+      "pixel_count": 1156,
+      "percentage": 0.11,
+      "color_rgb": [
+        0,
+        0,
+        128
+      ]
+    },
+    {
+      "class_id": 3,
+      "class_name": "fill dirt",
+      "pixel_count": 212,
+      "percentage": 0.02,
+      "color_rgb": [
+        128,
+        128,
+        0
+      ]
+    },
+    {
+      "class_id": 9,
+      "class_name": "cardboard",
+      "pixel_count": 11,
+      "percentage": 0.0,
+      "color_rgb": [
+        192,
+        0,
+        0
+      ]
+    }
+  ]
+}
